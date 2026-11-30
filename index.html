@@ -9,10 +9,10 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta
       name="description"
-      content="AUTO MOTO EXPERT – profesjonalne sprawdzanie samochodów przed zakupem w Kielcach i okolicach. Zasięg do 200km. Pakiety od 400 PLN. Zadzwoń: +48 503 438 806"
+      content="AUTO MOTO EXPERT – profesjonalne sprawdzanie samochodów przed zakupem oraz pomoc w odbiorze nowego auta z salonu w Kielcach i okolicach. Zasięg do 200km. Pakiety od 400 PLN. Zadzwoń: +48 503 438 806"
     />
     <meta name="robots" content="index, follow" />
-    <meta name="keywords" content="sprawdzanie samochodu przed zakupem, inspekcja pojazdu, rzeczoznawca motoryzacyjny Kielce, ocena samochodu używanego, ekspert motoryzacyjny, przegląd przed zakupem" />
+    <meta name="keywords" content="sprawdzanie samochodu przed zakupem, inspekcja pojazdu, odbiór nowego samochodu z salonu, rzeczoznawca motoryzacyjny Kielce, ocena samochodu używanego, ekspert motoryzacyjny, przegląd przed zakupem" />
     <meta name="author" content="AUTO MOTO EXPERT" />
     <meta name="geo.region" content="PL-SK" />
     <meta name="geo.placename" content="Kielce" />
@@ -23,13 +23,13 @@
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:url" content="https://kupspokojnie.pl/" />
     <meta property="og:title" content="AUTO MOTO EXPERT – Sprawdź auto przed zakupem | Kielce" />
-    <meta property="og:description" content="Profesjonalne sprawdzanie samochodów przed zakupem. Zasięg do 200km od Kielc. Pakiety od 400 PLN. Zadzwoń: +48 503 438 806" />
-    <meta property="og:image" content="hero.jpg" />
+    <meta property="og:description" content="Profesjonalne sprawdzanie samochodów przed zakupem oraz pomoc w odbiorze nowego auta z salonu. Zasięg do 200km od Kielc. Pakiety od 400 PLN. Zadzwoń: +48 503 438 806" />
+    <meta property="og:image" content="https://kupspokojnie.pl/hero.jpg" />
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AUTO MOTO EXPERT – Sprawdź auto przed zakupem | Kielce" />
-    <meta name="twitter:description" content="Profesjonalne sprawdzanie samochodów przed zakupem. Zasięg do 200km od Kielc. Pakiety od 400 PLN." />
-    <meta name="twitter:image" content="hero.jpg" />
+    <meta name="twitter:description" content="Profesjonalne sprawdzanie samochodów przed zakupem oraz pomoc w odbiorze nowego auta z salonu. Zasięg do 200km od Kielc." />
+    <meta name="twitter:image" content="https://kupspokojnie.pl/hero.jpg" />
     <title>AUTO MOTO EXPERT – Sprawdź auto przed zakupem | Kielce i okolice</title>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
     <link
@@ -75,12 +75,7 @@
       }
       gtag("js", new Date());
       gtag("config", "AW-17103103347");
-      gtag("consent", "default", {
-        ad_storage: "denied",
-        analytics_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-      });
+      // Consent Mode default=denied należy włączać wyłącznie razem z aktywnym banerem CMP (który wywołuje consent update)
     </script>
     <style>
       /* Reset CSS i podstawowe style */
@@ -278,6 +273,30 @@
         box-shadow: var(--shadow-md);
       }
 
+      .btn-whatsapp {
+        background-color: #25d366;
+        color: var(--white);
+      }
+
+      .btn-whatsapp:hover {
+        background-color: #1ebe5d;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .btn-whatsapp-outline {
+        background-color: transparent;
+        color: #25d366;
+        border: 2px solid #25d366;
+      }
+
+      .btn-whatsapp-outline:hover {
+        background-color: #25d366;
+        color: var(--white);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+      }
+
       /* Header */
       .header {
         background-color: var(--primary);
@@ -295,11 +314,26 @@
         align-items: center;
       }
 
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .logo-mark {
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        display: block;
+      }
+
       .logo p {
-        font-size: 1.5rem;
+        font-size: 1.35rem;
         font-family: "Montserrat", sans-serif;
         font-weight: 700;
+        letter-spacing: 0.6px;
         margin: 0;
+        line-height: 1;
       }
 
       .main-nav {
@@ -351,6 +385,10 @@
 
       .phone-btn i {
         margin-right: 0.5rem;
+      }
+
+      .phone-btn .phone-text-short {
+        display: none;
       }
 
       .mobile-menu-btn {
@@ -422,8 +460,29 @@
 
       .hero-btns {
         display: flex;
+        flex-wrap: wrap;
         gap: var(--spacing-sm);
         margin-bottom: var(--spacing-md);
+      }
+
+      .hero-trust-list {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        margin-top: var(--spacing-sm);
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .hero-trust-list li {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .hero-trust-list i {
+        color: #2ecc71;
       }
 
       .expert-info {
@@ -538,7 +597,7 @@
       }
 
       .service-item {
-        flex: 0 0 calc(33.333% - var(--spacing-md));
+        flex: 0 0 calc(25% - var(--spacing-md));
         display: flex;
         align-items: center;
         background-color: var(--white);
@@ -671,14 +730,44 @@
       }
 
       .package-features li {
-        margin-bottom: var(--spacing-xs);
+        margin-bottom: 0.6rem;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
+        line-height: 1.45;
       }
 
       .package-features li i {
         color: var(--secondary);
-        margin-right: 0.5rem;
+        margin-right: 0.6rem;
+        margin-top: 0.2rem;
+        flex-shrink: 0;
+      }
+
+      .package-subtitle {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.85);
+        margin-top: 0.35rem;
+        margin-bottom: 0;
+      }
+
+      .package-actions {
+        padding: 0 var(--spacing-md) var(--spacing-md);
+        margin-top: auto;
+      }
+
+      .package-call-hint {
+        display: block;
+        text-align: center;
+        margin-top: 0.6rem;
+        font-size: 0.85rem;
+        color: var(--primary);
+        text-decoration: none;
+        opacity: 0.8;
+      }
+
+      .package-call-hint:hover {
+        opacity: 1;
+        color: var(--secondary);
       }
 
       .package-note {
@@ -701,6 +790,7 @@
 
       .contact-info-box {
         flex: 0 0 35%;
+        min-width: 0;
         background-color: var(--primary);
         color: var(--white);
         padding: var(--spacing-md);
@@ -752,7 +842,8 @@
       }
 
       .contact-form {
-        flex: 0 0 65%;
+        flex: 1 1 60%;
+        min-width: 0;
         background-color: var(--light);
         padding: var(--spacing-md);
         border-radius: var(--radius-md);
@@ -833,7 +924,7 @@
         gap: var(--spacing-sm);
       }
 
-      /* Sekcja podglądu raportu */
+      /* Sekcja raportu z inspekcji */
       .report-preview {
         background: linear-gradient(135deg, #1a252f 0%, var(--primary) 100%);
         color: var(--white);
@@ -846,38 +937,43 @@
         margin-bottom: var(--spacing-md);
       }
 
-      .report-preview-cols {
-        display: flex;
-        align-items: stretch;
-        gap: var(--spacing-lg);
-      }
-
       .report-checklist-col {
-        flex: 1;
+        max-width: 900px;
+        margin: 0 auto;
       }
 
-      .report-checklist-col p {
-        color: rgba(255,255,255,.75);
-        font-size: 1rem;
-        margin-bottom: var(--spacing-sm);
+      .report-lead {
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        text-align: center;
+        max-width: 760px;
+        margin: 0 auto var(--spacing-md);
+      }
+
+      .report-lead i {
+        color: #25d366;
+        margin-right: 0.4rem;
+        font-size: 1.2rem;
+        vertical-align: -1px;
       }
 
       .report-checklist {
         list-style: none;
         margin: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0 var(--spacing-lg);
       }
 
       .report-checklist li {
         display: flex;
         align-items: center;
-        gap: .7rem;
-        padding: .5rem 0;
-        border-bottom: 1px solid rgba(255,255,255,.08);
-        font-size: .95rem;
-        color: rgba(255,255,255,.85);
+        gap: 0.7rem;
+        padding: 0.65rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.88);
       }
-
-      .report-checklist li:last-child { border-bottom: none; }
 
       .report-checklist li i {
         color: #2ecc71;
@@ -885,67 +981,270 @@
         flex-shrink: 0;
       }
 
-      .report-cta-col {
-        flex: 0 0 320px;
+      /* Sekcja Jak to działa */
+      .process-section {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--light);
+      }
+
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--spacing-md);
+      }
+
+      .process-step {
+        background: var(--white);
+        border-radius: var(--radius-md);
+        padding: var(--spacing-md);
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .process-step:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+      }
+
+      .step-number {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: var(--secondary);
+        color: var(--white);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        font-size: 1.2rem;
         display: flex;
         align-items: center;
         justify-content: center;
+        margin-bottom: var(--spacing-sm);
       }
 
-      .report-cta-card {
-        width: 100%;
-        background: rgba(255,255,255,.06);
-        border: 1px solid rgba(255,255,255,.15);
-        border-radius: var(--radius-lg);
+      .process-step h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .process-step p {
+        font-size: 0.95rem;
+        margin-bottom: 0;
+        color: #4a5a6a;
+      }
+
+      /* Sekcja przykładów wykrytych usterek (Social Proof / ROI) */
+      .proof-section {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--white);
+      }
+
+      .proof-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-md);
+      }
+
+      .proof-card {
+        background: var(--light);
+        border-radius: var(--radius-md);
         padding: var(--spacing-md);
-        text-align: center;
+        border-top: 4px solid var(--secondary);
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: var(--spacing-sm);
       }
 
-      .report-cta-icon {
-        width: 72px; height: 72px;
-        background: var(--secondary);
-        border-radius: var(--radius-md);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 2rem;
-        color: var(--white);
-        box-shadow: 0 8px 24px rgba(231,76,60,.4);
-      }
-
-      .report-cta-card h3 {
-        color: var(--white);
-        font-size: 1.15rem;
-        margin: 0;
-      }
-
-      .report-cta-card p {
-        color: rgba(255,255,255,.55);
-        font-size: .85rem;
-        margin: 0;
-      }
-
-      .btn-report {
+      .proof-tag {
         display: inline-block;
-        background-color: var(--secondary);
+        align-self: flex-start;
+        background: var(--primary);
         color: var(--white);
-        padding: .85rem 1.6rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.75rem;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .proof-card h3 {
+        font-size: 1.15rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .proof-card p {
+        font-size: 0.95rem;
+        color: #34495e;
+        margin-bottom: 1rem;
+      }
+
+      .proof-result {
+        margin-top: auto;
+        padding-top: 0.75rem;
+        border-top: 1px solid rgba(44, 62, 80, 0.12);
+        font-weight: 600;
+        font-size: 0.92rem;
+        color: #219a52;
+      }
+
+      /* Sekcja FAQ */
+      .faq-section {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--light);
+      }
+
+      .faq-list {
+        max-width: 850px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .faq-item {
+        background: var(--white);
         border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+      }
+
+      .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 1.15rem 1.4rem;
         font-family: "Montserrat", sans-serif;
         font-weight: 600;
         font-size: 1rem;
-        text-decoration: none;
-        transition: all .25s;
-        width: 100%;
-        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
       }
 
-      .btn-report:hover {
-        background-color: #c0392b;
-        transform: translateY(-2px);
-        box-shadow: var(--shadow-md);
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::after {
+        content: "\f078";
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        color: var(--secondary);
+        font-size: 0.85rem;
+        transition: transform 0.25s ease;
+        flex-shrink: 0;
+      }
+
+      .faq-item[open] summary::after {
+        transform: rotate(180deg);
+      }
+
+      .faq-answer {
+        padding: 0 1.4rem 1.2rem;
+        color: #4a5a6a;
+        font-size: 0.96rem;
+        line-height: 1.65;
+      }
+
+      /* Formularz – wybór pakietu i podpowiedzi */
+      .contact-lead {
+        text-align: center;
+        max-width: 700px;
+        margin: -2.5rem auto var(--spacing-md);
+        color: #4a5a6a;
+        font-size: 1.05rem;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-sm);
+      }
+
+      .form-group select {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: var(--radius-sm);
+        font-family: "Roboto", sans-serif;
+        font-size: 1rem;
+        background-color: var(--white);
+        color: var(--primary);
+      }
+
+      .form-group select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+      }
+
+      .form-microcopy {
+        text-align: center;
+        font-size: 0.85rem;
+        color: #5d6d7e;
+        margin-top: 0.75rem;
+        margin-bottom: 0;
+      }
+
+      .form-highlight {
+        box-shadow: 0 0 0 3px var(--secondary);
+        transition: box-shadow 0.4s ease;
+      }
+
+      .form-success-message {
+        margin-top: 1rem;
+        padding: 0.9rem 1rem;
+        border-radius: var(--radius-sm);
+        font-weight: 500;
+        display: none;
+      }
+
+      .form-success-message.is-visible {
+        display: block;
+        background-color: rgba(39, 174, 96, 0.12);
+        color: #1e8449;
+        border: 1px solid rgba(39, 174, 96, 0.35);
+      }
+
+      .form-success-message.is-error {
+        display: block;
+        background-color: rgba(231, 76, 60, 0.12);
+        color: #c0392b;
+        border: 1px solid rgba(231, 76, 60, 0.35);
+      }
+
+      /* Mobilny przyklejony pasek CTA */
+      .mobile-sticky-cta {
+        display: none;
+      }
+
+      /* Sekcja odbioru nowego samochodu z salonu */
+      .salon-pickup {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--white);
+      }
+
+      .salon-pickup-box {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: var(--light);
+        border-left: 5px solid var(--secondary);
+        border-radius: var(--radius-md);
+        padding: var(--spacing-md);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .salon-pickup-box p {
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: var(--primary);
+        margin-bottom: var(--spacing-md);
+      }
+
+      .salon-pickup-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
       }
 
       /* Footer */
@@ -969,7 +1268,11 @@
       }
 
       .footer-logo h3 {
-        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1.35rem;
+        letter-spacing: 0.6px;
         margin-bottom: var(--spacing-xs);
       }
 
@@ -1104,9 +1407,56 @@
           flex: 0 0 100%;
           margin-bottom: var(--spacing-md);
         }
+
+        .process-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .proof-grid {
+          grid-template-columns: 1fr;
+        }
       }
 
       @media (max-width: 768px) {
+        body {
+          padding-bottom: 68px;
+        }
+
+        .mobile-sticky-cta {
+          display: flex;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 1100;
+          background: var(--primary);
+          padding: 0.55rem 0.75rem;
+          gap: 0.55rem;
+          box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-sticky-cta a {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.45rem;
+          padding: 0.7rem 0.5rem;
+          border-radius: var(--radius-md);
+          text-decoration: none;
+          font-family: "Montserrat", sans-serif;
+          font-weight: 600;
+          font-size: 0.92rem;
+          color: var(--white);
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .process-grid {
+          grid-template-columns: 1fr;
+        }
         .header-container {
           flex-wrap: wrap;
         }
@@ -1174,7 +1524,30 @@
         }
 
         .contact-info {
+          display: flex;
+          margin-right: 0.6rem;
+        }
+
+        .phone-btn {
+          padding: 0.4rem 0.7rem;
+          font-size: 0.85rem;
+        }
+
+        .phone-btn .phone-text-full {
           display: none;
+        }
+
+        .phone-btn .phone-text-short {
+          display: inline;
+        }
+
+        .logo-mark {
+          width: 30px;
+          height: 30px;
+        }
+
+        .logo p {
+          font-size: 1.05rem;
         }
 
         .logo {
@@ -1197,14 +1570,12 @@
           flex-direction: column;
         }
 
-        .report-preview-cols {
-          flex-direction: column;
-          gap: var(--spacing-md);
+        .report-checklist {
+          grid-template-columns: 1fr;
         }
 
-        .report-cta-col {
-          flex: none;
-          width: 100%;
+        .salon-pickup-actions {
+          flex-direction: column;
         }
       }
     </style>
@@ -1214,11 +1585,8 @@
     <header class="header">
       <div class="container header-container">
         <div class="logo">
-          <p>
-            AUTO<span class="highlight">_</span>MOTO<span class="highlight"
-              >_</span
-            >EXPERT
-          </p>
+          <img src="favicon.svg" alt="" class="logo-mark" width="38" height="38" aria-hidden="true" />
+          <p>AUTO MOTO <span class="highlight">EXPERT</span></p>
         </div>
         <nav class="main-nav">
           <button class="mobile-menu-btn" aria-label="Menu">
@@ -1227,10 +1595,11 @@
             <span></span>
           </button>
           <ul class="nav-links">
-            <li><a href="#korzysci">Korzyści</a></li>
-            <li><a href="#uslugi">Usługi</a></li>
+            <li><a href="#jak-to-dziala">Jak to działa</a></li>
+            <li><a href="#uslugi">Zakres</a></li>
+            <li><a href="#odbior-z-salonu">Odbiór z salonu</a></li>
             <li><a href="#pakiety">Pakiety</a></li>
-            <li><a href="raport-przykladowy.html">Przykładowy raport</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="#kontakt">Kontakt</a></li>
           </ul>
         </nav>
@@ -1240,7 +1609,9 @@
             class="phone-btn"
             data-conversion-type="phone_call"
           >
-            <i class="fas fa-phone"></i> +48 503 438 806
+            <i class="fas fa-phone"></i>
+            <span class="phone-text-full">+48 503 438 806</span>
+            <span class="phone-text-short">Zadzwoń</span>
           </a>
         </div>
       </div>
@@ -1251,22 +1622,44 @@
       <div class="container hero-container">
         <div class="hero-content">
           <h1>SPRAWDŹ AUTO PRZED ZAKUPEM</h1>
-          <p>Profesjonalna pomoc w zakupie samochodu używanego</p>
+          <p>
+            Nie kupuj samochodu z ukrytą wadą. Sprawdzę auto używane lub nowe z
+            salonu za Ciebie – z relacją na żywo na WhatsApp i gotowymi
+            argumentami do negocjacji ceny.
+          </p>
           <div class="hero-btns">
-            <a href="#kontakt" class="btn btn-primary">Umów się z ekspertem</a>
+            <a href="#kontakt" class="btn btn-primary"
+              ><i class="fas fa-car"></i> Wyślij link do auta</a
+            >
             <a
               href="tel:+48503438806"
-              class="btn btn-outline"
+              class="btn btn-call"
               data-conversion-type="phone_call"
-              >Zadzwoń teraz</a
+              ><i class="fas fa-phone"></i> Zadzwoń: 503 438 806</a
+            >
+            <a
+              href="https://wa.me/48503438806?text=Dzie%C5%84%20dobry%2C%20chc%C4%99%20sprawdzi%C4%87%20samoch%C3%B3d%20przed%20zakupem.%20Przesy%C5%82am%20link%20do%20og%C5%82oszenia%3A%20"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+              data-conversion-type="whatsapp_click"
+              ><i class="fab fa-whatsapp"></i> WhatsApp</a
             >
           </div>
           <div class="expert-info">
             <i class="fas fa-map-marker-alt"></i> KIELCE, OKOLICE + 200KM
           </div>
+          <ul class="hero-trust-list">
+            <li><i class="fas fa-check-circle"></i> Wstępna ocena ogłoszenia gratis</li>
+            <li><i class="fas fa-check-circle"></i> Oględziny także bez Twojej obecności</li>
+            <li><i class="fas fa-check-circle"></i> Szybkie terminy (często w 24h)</li>
+          </ul>
         </div>
         <div class="hero-image">
-          <img src="hero.jpg" alt="Sprawdzanie samochodu przez eksperta AUTO MOTO EXPERT" fetchpriority="high" />
+          <picture>
+            <source srcset="hero.webp" type="image/webp" />
+            <img src="hero.jpg" alt="Ekspert AUTO MOTO EXPERT sprawdzający samochód komputerem diagnostycznym przed zakupem" width="1200" height="800" fetchpriority="high" />
+          </picture>
           <div class="experience-badge">
             <span>9</span>
             <small>lat doświadczenia</small>
@@ -1275,37 +1668,64 @@
       </div>
     </section>
 
-    <!-- Sekcja podgląd raportu -->
+    <!-- Sekcja raportu z inspekcji -->
     <section class="report-preview">
       <div class="container">
-        <h2 class="section-title">Efektem inspekcji jest szczegółowy raport</h2>
-        <div class="report-preview-cols">
+        <h2 class="section-title">Szczegółowy raport z inspekcji</h2>
+        <div class="report-checklist-col">
+          <p class="report-lead">
+            <i class="fab fa-whatsapp"></i> Efektem inspekcji jest szczegółowy raport, który ekspert podczas oględzin na bieżąco wysyła za pośrednictwem aplikacji WhatsApp.
+          </p>
+          <ul class="report-checklist">
+            <li><i class="fas fa-check-circle"></i> Pomiary grubości lakieru na dziesiątkach punktów</li>
+            <li><i class="fas fa-check-circle"></i> Weryfikacja szyb i ogumienia</li>
+            <li><i class="fas fa-check-circle"></i> Ocena komory silnika i bagażnika</li>
+            <li><i class="fas fa-check-circle"></i> Wyniki jazdy próbnej</li>
+            <li><i class="fas fa-check-circle"></i> Kontrola podwozia (pakiet PREMIUM)</li>
+            <li><i class="fas fa-check-circle"></i> Diagnostyka komputerowa OBD</li>
+            <li><i class="fas fa-check-circle"></i> Werdykt eksperta – kupić czy nie?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-          <div class="report-checklist-col">
-            <p>Po każdej inspekcji otrzymujesz gotowy dokument z wynikami wszystkich badań – coś konkretnego w ręku, nie tylko opinia ustna.</p>
-            <ul class="report-checklist">
-              <li><i class="fas fa-check-circle"></i> Pomiary grubości lakieru na dziesiątkach punktów</li>
-              <li><i class="fas fa-check-circle"></i> Weryfikacja szyb i ogumienia</li>
-              <li><i class="fas fa-check-circle"></i> Pełny checklist elektryki i wyposażenia wnętrza</li>
-              <li><i class="fas fa-check-circle"></i> Ocena komory silnika i bagażnika</li>
-              <li><i class="fas fa-check-circle"></i> Wyniki jazdy próbnej</li>
-              <li><i class="fas fa-check-circle"></i> Kontrola podwozia (pakiet PREMIUM)</li>
-              <li><i class="fas fa-check-circle"></i> Diagnostyka komputerowa OBD</li>
-              <li><i class="fas fa-check-circle"></i> Werdykt eksperta – kupić czy nie?</li>
-            </ul>
+    <!-- Sekcja Jak to działa -->
+    <section id="jak-to-dziala" class="process-section">
+      <div class="container">
+        <h2 class="section-title">Jak wygląda sprawdzenie auta?</h2>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="step-number">1</div>
+            <h3>Wysyłasz link do ogłoszenia</h3>
+            <p>
+              Przesyłasz link przez formularz, WhatsApp lub dzwonisz. Wstępnie
+              oceniam ofertę i bezpłatnie podpowiadam, czy w ogóle warto jechać.
+            </p>
           </div>
-
-          <div class="report-cta-col">
-            <div class="report-cta-card">
-              <div class="report-cta-icon"><i class="fas fa-file-alt"></i></div>
-              <h3>Przykładowy raport</h3>
-              <p>Audi A4 B9 &middot; 2018 &middot; 95&nbsp;500&nbsp;km</p>
-              <a href="raport-przykladowy.html" class="btn btn-report">
-                <i class="fas fa-eye"></i> Kliknij i sprawdź
-              </a>
-            </div>
+          <div class="process-step">
+            <div class="step-number">2</div>
+            <h3>Umawiam oględziny za Ciebie</h3>
+            <p>
+              Kontaktuję się ze sprzedającym i jadę na miejsce. Nie musisz brać
+              urlopu ani jechać przez pół Polski, żeby sprawdzić samochód.
+            </p>
           </div>
-
+          <div class="process-step">
+            <div class="step-number">3</div>
+            <h3>Relacja na żywo na WhatsApp</h3>
+            <p>
+              W trakcie oględzin na bieżąco przesyłam zdjęcia, filmy, pomiary
+              lakieru i wyniki diagnostyki komputerowej oraz stacji diagnostycznej.
+            </p>
+          </div>
+          <div class="process-step">
+            <div class="step-number">4</div>
+            <h3>Werdykt i negocjacja ceny</h3>
+            <p>
+              Dzwonię z konkretną rekomendacją: kupić czy odpuścić. Otrzymujesz
+              listę usterek i szacowany koszt napraw – gotowy argument do zbicia ceny.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1394,6 +1814,49 @@
               uszkodzenia, przetarcia)
             </p>
           </div>
+          <div class="service-item">
+            <i class="fas fa-file-contract"></i>
+            <p>
+              Historia szkód po numerze VIN oraz weryfikacja dokumentacji
+              serwisowej pojazdu
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja odbioru nowego samochodu z salonu -->
+    <section id="odbior-z-salonu" class="salon-pickup">
+      <div class="container">
+        <h2 class="section-title">
+          Pomoc w odbiorze nowego samochodu z salonu – dlaczego warto?
+        </h2>
+        <div class="salon-pickup-box">
+          <p>
+            Oferuję również profesjonalną pomoc w zakresie odbioru nowego pojazdu
+            prosto z salonu. Zakup nowego auta to wyjątkowy moment – często
+            spełnienie marzeń i efekt wielu miesięcy przygotowań. Wydawałoby się,
+            że nowy samochód prosto z salonu zawsze jest w stanie idealnym.
+            Niestety, praktyka pokazuje coś innego. Nawet świeżo odebrany pojazd
+            może mieć wady lub usterki, które zostały ukryte przez dealera.
+            Lepiej wychwycić je przed podpisaniem protokołu odbioru.
+          </p>
+          <div class="salon-pickup-actions">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="selectPackage('Odbiór nowego auta z salonu')"
+            >
+              Umów odbiór z ekspertem
+            </button>
+            <a
+              href="tel:+48503438806"
+              class="btn btn-call"
+              data-conversion-type="phone_call"
+            >
+              <i class="fas fa-phone"></i> Zadzwoń: +48 503 438 806
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1407,130 +1870,227 @@
             <div class="package-header">
               <h3>STANDARD</h3>
               <div class="package-price">400 PLN</div>
+              <p class="package-subtitle">Kompleksowe oględziny u sprzedającego</p>
             </div>
             <ul class="package-features">
-              <li><i class="fas fa-check"></i> Dojazd w cenie</li>
-              <li>RAPORT Z HISTORII SZKÓD POJAZDU</li>
-              <li>
-                <i class="fas fa-check"></i> Weryfikacja po numerze VIN, wartość
-                i data kalkulacji szkody, kraj zdarzenia
-              </li>
-              <li>
-                <i class="fas fa-check"></i> Pomiar powłoki miernikiem lakieru
-              </li>
-              <li>KONTROLA ZEWNĘTRZNA POJAZDU</li>
-              <li><i class="fas fa-check"></i> Kontrola stanu szyb</li>
-              <li><i class="fas fa-check"></i> Kontrola stanu opon</li>
-              <li>KONTROLA WNĘTRZA POJAZDU</li>
-              <li>
-                <i class="fas fa-check"></i> Badanie sprawności wyposażenia
-                wewnętrznego
-              </li>
-              <li>
-                <i class="fas fa-check"></i>Badanie sprawności klimatyzacji
-              </li>
-              <li>JAZDA TESTOWA</li>
-              <li>
-                <i class="fas fa-check"></i> Sprawdzenie przyspieszenia, układu
-                kierowniczego, zawieszenia
-              </li>
-              <li><i class="fas fa-check"></i> Sprawdzenie luzów i biegów</li>
-              <li>
-                <i class="fas fa-check"></i> Sprawdzenie układu hamulcowego
-              </li>
-              <li><i class="fas fa-check"></i> Weryfikacja toru jazdy</li>
-              <li>KONTROLA KOMORY SILNIKA I WNĘTRZA BAGAŻNIKA</li>
-              <li>
-                <i class="fas fa-check"></i> Kontrola stanu oraz wycieki płynów
-                eksploatacyjnych
-              </li>
-              <li><i class="fas fa-check"></i> Oględziny wnętrza bagażnika</li>
-              <li>DIAGNOSTYKA KOMPUTEROWA</li>
-              <li>
-                <i class="fas fa-check"></i> Odczyt błędów oraz interpretacja
-              </li>
-              <li><i class="fas fa-check"></i> Ocena parametrów silnika</li>
-              <li>TELEFON EKSPERTA PO OGLĘDZINACH</li>
-              <li>
-                <i class="fas fa-check"></i> Obiektywna opinia czy warto kupić
-                dany samochód
-              </li>
+              <li><i class="fas fa-check"></i> <span><strong>Dojazd na terenie Kielc w cenie</strong> (poza Kielcami wycena indywidualna)</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Raport historii szkód po VIN</strong> – wartość, data i kraj zdarzenia</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Kontrola zewnętrzna i lakier</strong> – pomiar miernikiem, szyby i opony</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Wnętrze i elektryka</strong> – wyposażenie, klimatyzacja, zużycie vs przebieg</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Komora silnika i bagażnik</strong> – wycieki, płyny, elementy powypadkowe</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Diagnostyka komputerowa OBD</strong> – odczyt i interpretacja błędów, parametry silnika</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Jazda testowa</strong> – przyspieszenie, hamulce, skrzynia, zawieszenie, tor jazdy</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Relacja na żywo na WhatsApp + telefon eksperta</strong> z jednoznacznym werdyktem</span></li>
             </ul>
-            <a
-              href="tel:+48503438806"
-              class="btn btn-package"
-              data-conversion-type="phone_call"
-              >Wybierz pakiet</a
-            >
+            <div class="package-actions">
+              <button
+                type="button"
+                class="btn btn-package"
+                onclick="selectPackage('STANDARD (400 PLN)')"
+              >
+                Wybierz pakiet STANDARD
+              </button>
+              <a
+                href="tel:+48503438806"
+                class="package-call-hint"
+                data-conversion-type="phone_call"
+                >lub zadzwoń: 503 438 806</a
+              >
+            </div>
           </div>
 
           <div class="package-card package-featured">
-            <div class="package-badge">Polecany</div>
+            <div class="package-badge">Najczęściej wybierany</div>
             <div class="package-header">
               <h3>PREMIUM</h3>
               <div class="package-price">550 PLN</div>
+              <p class="package-subtitle">Pełna inspekcja + podwozie na stacji SKP</p>
             </div>
             <ul class="package-features">
-              <li><i class="fas fa-check"></i> Wszystko z pakietu STANDARD</li>
-              <li>WIZYTA NA STACJI DIAGNOSTYCZNEJ</li>
-              <li>
-                <i class="fas fa-check"></i> Ocena podwozia pod kątem korozji
-              </li>
-              <li>
-                <i class="fas fa-check"></i> Sprawdzenie pojazdu na ścieżce
-                diagnostycznej - układ hamulcowy, zawieszenie pojazdu,
-                amortyzatory
-              </li>
+              <li><i class="fas fa-check"></i> <span><strong>Wszystko z pakietu STANDARD</strong> (VIN, lakier, OBD, jazda testowa, raport WhatsApp)</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Wizyta na stacji diagnostycznej (SKP)</strong> – kontrola z podnośnika / kanału</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Ocena podwozia pod kątem korozji</strong>, wycieków od spodu i napraw powypadkowych</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Ścieżka diagnostyczna</strong> – badanie amortyzatorów, układu hamulcowego i luzów zawieszenia</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Maksymalna pewność przed zakupem</strong> i mocne argumenty do negocjacji ceny</span></li>
             </ul>
-            <a
-              href="tel:+48503438806"
-              class="btn btn-package"
-              data-conversion-type="phone_call"
-              >Wybierz pakiet</a
-            >
+            <div class="package-actions">
+              <button
+                type="button"
+                class="btn btn-primary btn-full"
+                onclick="selectPackage('PREMIUM (550 PLN)')"
+              >
+                Wybierz pakiet PREMIUM
+              </button>
+              <a
+                href="tel:+48503438806"
+                class="package-call-hint"
+                data-conversion-type="phone_call"
+                >lub zadzwoń: 503 438 806</a
+              >
+            </div>
           </div>
 
           <div class="package-card">
             <div class="package-header">
               <h3>INDYWIDUAL</h3>
               <div class="package-price">Cena do ustalenia</div>
+              <p class="package-subtitle">Wspólny wyjazd lub kilka samochodów</p>
             </div>
             <ul class="package-features">
-              <li><i class="fas fa-check"></i> Wszystko z pakietu PREMIUM</li>
-              <li>
-                <i class="fas fa-check"></i> Wspólny wyjazd na oględziny z
-                ekspertem
-              </li>
-
-              <li><i class="fas fa-check"></i> Wybór 3-4 samochodów</li>
-              <li><i class="fas fa-check"></i> Indywidualne doradztwo</li>
-              <li><i class="fas fa-check"></i> Pełne wsparcie przy zakupie</li>
+              <li><i class="fas fa-check"></i> <span><strong>Wszystko z pakietu PREMIUM</strong></span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Wspólny wyjazd na oględziny</strong> z ekspertem</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Sprawdzenie 3–4 wybranych samochodów</strong> w ciągu jednego dnia</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Indywidualne doradztwo</strong> i pomoc w negocjacjach na miejscu</span></li>
+              <li><i class="fas fa-check"></i> <span><strong>Pełne wsparcie przy zakupie</strong> lub odbiorze nowego auta z salonu</span></li>
             </ul>
-            <a
-              href="tel:+48503438806"
-              class="btn btn-package"
-              data-conversion-type="phone_call"
-              >Wybierz pakiet</a
-            >
+            <div class="package-actions">
+              <button
+                type="button"
+                class="btn btn-package"
+                onclick="selectPackage('INDYWIDUAL (wycena indywidualna)')"
+              >
+                Zapytaj o pakiet INDYWIDUAL
+              </button>
+              <a
+                href="tel:+48503438806"
+                class="package-call-hint"
+                data-conversion-type="phone_call"
+                >lub zadzwoń: 503 438 806</a
+              >
+            </div>
+          </div>
+        </div>
+        <p class="package-note">
+          Nie wiesz, który pakiet wybrać? Wyślij link do ogłoszenia poniżej – bezpłatnie doradzę najlepszą opcję.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sekcja przykładów wykrytych usterek (dlaczego inspekcja się zwraca) -->
+    <section class="proof-section">
+      <div class="container">
+        <h2 class="section-title">Dlaczego inspekcja zwraca się już przed zakupem?</h2>
+        <div class="proof-grid">
+          <div class="proof-card">
+            <span class="proof-tag">Przykład z oględzin · Audi A4 B9</span>
+            <h3>Nieujawnione usterki w „bezwypadkowym” aucie</h3>
+            <p>
+              Podczas oględzin wykryto ponowne lakierowanie maski (do 228 µm),
+              luzy na przednich wahaczach, słabą klimatyzację oraz zapisany błąd
+              katalizatora P0420 – mimo że sprzedający wspomniał tylko o drobiazgach.
+            </p>
+            <div class="proof-result">
+              <i class="fas fa-check-circle"></i> Argumenty do negocjacji na 1 500–2 500 PLN
+            </div>
+          </div>
+          <div class="proof-card">
+            <span class="proof-tag">Ukryte szkody i szpachla</span>
+            <h3>Ochrona przed zakupem auta po poważnym wypadku</h3>
+            <p>
+              Pomiar dziesiątek punktów miernikiem lakieru, weryfikacja szyb,
+              komory silnika i podwozia pozwalają wyłapać naprawy strukturalne
+              ukryte pod świeżym lakierem.
+            </p>
+            <div class="proof-result">
+              <i class="fas fa-shield-alt"></i> Unikasz kosztownej „miny” na lata
+            </div>
+          </div>
+          <div class="proof-card">
+            <span class="proof-tag">Oszczędność czasu i paliwa</span>
+            <h3>Nie jedziesz w ciemno kilkuset kilometrów</h3>
+            <p>
+              Jeśli szukasz auta w Kielcach lub okolicy do 200 km, jadę na
+              miejsce za Ciebie. Dostajesz pełny obraz stanu auta na WhatsApp
+              zanim podejmiesz decyzję o przyjeździe.
+            </p>
+            <div class="proof-result">
+              <i class="fas fa-clock"></i> Oszczędzasz cały dzień i koszty dojazdu
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Nowy Formularz kontaktowy -->
+    <!-- Sekcja FAQ -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <h2 class="section-title">Najczęstsze pytania</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Czy muszę być obecny podczas oględzin samochodu?</summary>
+            <div class="faq-answer">
+              Nie – większość inspekcji wykonuję zdalnie, bez obecności
+              kupującego. Sam umawiam się ze sprzedającym, a w trakcie oględzin
+              na bieżąco wysyłam Ci zdjęcia, filmy i pomiary na WhatsApp, po
+              czym dzwonię z pełnym podsumowaniem.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Jak szybko możesz sprawdzić wybrany samochód?</summary>
+            <div class="faq-answer">
+              Wiem, że dobre auta szybko znikają z ogłoszeń, dlatego staram się
+              realizować inspekcje możliwie najszybciej – często już w ciągu
+              24–48 godzin od kontaktu (w zależności od dostępności sprzedającego).
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Jak wygląda kwestia dojazdu w promieniu 200 km od Kielc?</summary>
+            <div class="faq-answer">
+              Dojazd na terenie Kielc jest wliczony w cenę pakietu. Przy
+              oględzinach poza Kielcami (do 200 km) koszt dojazdu ustalam
+              indywidualnie z góry przed wyjazdem – bez żadnych ukrytych opłat.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Czym różni się pakiet STANDARD od PREMIUM?</summary>
+            <div class="faq-answer">
+              Pakiet PREMIUM obejmuje wszystko z pakietu STANDARD plus wizytę na
+              stacji diagnostycznej (SKP), gdzie dokładnie sprawdzam podwozie
+              pod kątem korozji i wycieków oraz weryfikuję amortyzatory, hamulce
+              i luzy zawieszenia na ścieżce diagnostycznej.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Czy sprawdzasz również nowe samochody przed odbiorem z salonu?</summary>
+            <div class="faq-answer">
+              Tak – pomagam przy odbiorze nowych aut prosto od dealera.
+              Sprawdzam powłokę lakierniczą (uszkodzenia transportowe zdarzają
+              się częściej, niż się wydaje), spasowanie elementów, szyby i
+              zgodność wyposażenia przed podpisaniem protokołu odbioru.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formularz kontaktowy -->
     <section id="kontakt" class="contact">
       <div class="container">
-        <h2 class="section-title">Zamów raport</h2>
+        <h2 class="section-title">Zamów inspekcję auta</h2>
+        <p class="contact-lead">
+          Wyślij link do ogłoszenia i swój numer telefonu – oddzwonię, wstępnie
+          ocenię ofertę i ustalimy najszybszy możliwy termin oględzin.
+        </p>
         <div class="contact-container">
           <div class="contact-info-box">
-            <h3>Skontaktuj się z ekspertem</h3>
+            <h3>Skontaktuj się bezpośrednio</h3>
             <a
               href="tel:+48503438806"
               class="btn btn-call btn-full"
               data-conversion-type="phone_call"
-              style="margin-bottom: var(--spacing-sm);"
+              style="margin-bottom: 0.75rem"
             >
-              <i class="fas fa-phone"></i> +48 503 438 806
+              <i class="fas fa-phone"></i> Zadzwoń: +48 503 438 806
+            </a>
+            <a
+              href="https://wa.me/48503438806?text=Dzie%C5%84%20dobry%2C%20chc%C4%99%20sprawdzi%C4%87%20samoch%C3%B3d%20przed%20zakupem.%20Link%20do%20og%C5%82oszenia%3A%20"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-full"
+              data-conversion-type="whatsapp_click"
+              style="margin-bottom: var(--spacing-md)"
+            >
+              <i class="fab fa-whatsapp"></i> Napisz na WhatsApp
             </a>
             <div class="contact-item">
               <i class="fas fa-map-marker-alt"></i>
@@ -1543,42 +2103,48 @@
             </div>
           </div>
 
-          <div class="contact-form">
+          <div class="contact-form" id="contactFormCard">
             <form id="contactForm" novalidate>
-              <div class="form-group">
-                <label for="firstName"
-                  >Imię: <span class="required">*</span></label
-                >
-                <input type="text" id="firstName" name="firstName" required />
-                <div class="error-message" id="firstNameError"></div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phoneNumber"
+                    >Numer telefonu: <span class="required">*</span></label
+                  >
+                  <input
+                    type="tel"
+                    id="phoneNumber"
+                    name="phoneNumber"
+                    placeholder="np. 503 438 806"
+                    autocomplete="tel"
+                    required
+                  />
+                  <div class="error-message" id="phoneNumberError"></div>
+                </div>
+
+                <div class="form-group">
+                  <label for="selectedPackage">Wybrany pakiet:</label>
+                  <select id="selectedPackage" name="selectedPackage">
+                    <option value="PREMIUM (550 PLN)" selected>
+                      PREMIUM (550 PLN) – Najczęściej wybierany
+                    </option>
+                    <option value="STANDARD (400 PLN)">
+                      STANDARD (400 PLN)
+                    </option>
+                    <option value="INDYWIDUAL (wycena indywidualna)">
+                      INDYWIDUAL (cena do ustalenia)
+                    </option>
+                    <option value="Odbiór nowego auta z salonu">
+                      Odbiór nowego auta z salonu
+                    </option>
+                    <option value="Nie wiem – proszę o doradztwo">
+                      Nie wiem – doradź mi
+                    </option>
+                  </select>
+                </div>
               </div>
 
               <div class="form-group">
-                <label for="lastName"
-                  >Nazwisko: <span class="required">*</span></label
-                >
-                <input type="text" id="lastName" name="lastName" required />
-                <div class="error-message" id="lastNameError"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="phoneNumber"
-                  >Numer telefonu: <span class="required">*</span></label
-                >
-                <input
-                  type="tel"
-                  id="phoneNumber"
-                  name="phoneNumber"
-                  placeholder="np. 123456789"
-                  pattern="[0-9]{9}"
-                  title="Proszę wprowadzić 9 cyfr"
-                  required
-                />
-                <div class="error-message" id="phoneNumberError"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="auctionLink">Link do ogłoszenia:</label>
+                <label for="auctionLink">Link do ogłoszenia (Otomoto, OLX itp.):</label>
                 <input
                   type="url"
                   id="auctionLink"
@@ -1588,41 +2154,47 @@
               </div>
 
               <div class="form-group">
-                <label for="message">Dodatkowe informacje:</label>
-                <textarea id="message" name="message" rows="4"></textarea>
+                <label for="firstName">Imię (opcjonalnie):</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  placeholder="Jak mam się do Ciebie zwracać?"
+                  autocomplete="given-name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="message">Dodatkowe informacje (opcjonalnie):</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="3"
+                  placeholder="Np. miejscowość, gdzie stoi auto, preferowany termin oględzin..."
+                ></textarea>
               </div>
 
               <div class="button-group">
                 <button
-                  type="button"
+                  type="submit"
+                  id="submitBtn"
                   class="btn btn-primary btn-contact"
-                  onclick="sendEmail()"
-                  data-conversion-type="email_form_submit"
                 >
-                  <i class="fas fa-envelope"></i> Wyślij mailem
+                  <i class="fas fa-paper-plane"></i> Wyślij zapytanie – oddzwonię
                 </button>
                 <button
                   type="button"
-                  class="btn btn-secondary btn-contact"
-                  onclick="sendSms()"
-                  data-conversion-type="sms_form_submit"
+                  class="btn btn-whatsapp btn-contact"
+                  onclick="sendWhatsApp()"
+                  data-conversion-type="whatsapp_form"
                 >
-                  <i class="fas fa-sms"></i> Wyślij SMSem
+                  <i class="fab fa-whatsapp"></i> Wyślij przez WhatsApp
                 </button>
-                <a
-                  href="tel:+48503438806"
-                  class="btn btn-call btn-contact"
-                  data-conversion-type="phone_call"
-                >
-                  <i class="fas fa-phone"></i> Jeszcze nie wiesz? Zadzwoń!
-                </a>
               </div>
-              <!-- Dodany element do wyświetlania komunikatów o sukcesie formularza -->
-              <div
-                id="formSuccess"
-                class="form-success-message"
-                style="margin-top: 15px; color: green; font-weight: bold"
-              ></div>
+              <p class="form-microcopy">
+                Bez zobowiązań · Wstępna ocena ogłoszenia gratis · Zwykle oddzwaniam w 15–30 min
+              </p>
+              <div id="formSuccess" class="form-success-message" role="status" aria-live="polite"></div>
             </form>
           </div>
         </div>
@@ -1635,19 +2207,19 @@
         <div class="footer-content">
           <div class="footer-logo">
             <h3>
-              AUTO<span class="highlight">_</span>MOTO<span class="highlight"
-                >_</span
-              >EXPERT
+              <img src="favicon.svg" alt="" class="logo-mark" width="34" height="34" aria-hidden="true" />
+              <span>AUTO MOTO <span class="highlight">EXPERT</span></span>
             </h3>
             <p>Profesjonalne sprawdzanie samochodów przed zakupem</p>
           </div>
           <div class="footer-links">
             <h4>Szybki dostęp</h4>
             <ul>
-              <li><a href="#korzysci">Korzyści</a></li>
-              <li><a href="#uslugi">Usługi</a></li>
+              <li><a href="#jak-to-dziala">Jak to działa</a></li>
+              <li><a href="#uslugi">Zakres sprawdzenia</a></li>
+              <li><a href="#odbior-z-salonu">Odbiór z salonu</a></li>
               <li><a href="#pakiety">Pakiety</a></li>
-              <li><a href="raport-przykladowy.html">Przykładowy raport</a></li>
+              <li><a href="#faq">FAQ</a></li>
               <li><a href="#kontakt">Kontakt</a></li>
             </ul>
           </div>
@@ -1659,6 +2231,16 @@
                 >+48 503 438 806</a
               >
             </p>
+            <p>
+              <i class="fab fa-whatsapp"></i>
+              <a
+                href="https://wa.me/48503438806"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-conversion-type="whatsapp_click"
+                >WhatsApp – wyślij link</a
+              >
+            </p>
             <p><i class="fas fa-map-marker-alt"></i> KIELCE, OKOLICE + 200KM</p>
           </div>
         </div>
@@ -1667,13 +2249,33 @@
         </div>
       </div>
     </footer>
+
+    <!-- Mobilny przyklejony pasek CTA -->
+    <div class="mobile-sticky-cta" aria-label="Szybki kontakt">
+      <a
+        href="tel:+48503438806"
+        class="btn-call"
+        data-conversion-type="phone_call"
+      >
+        <i class="fas fa-phone"></i> Zadzwoń
+      </a>
+      <a
+        href="https://wa.me/48503438806?text=Dzie%C5%84%20dobry%2C%20chc%C4%99%20sprawdzi%C4%87%20samoch%C3%B3d%20przed%20zakupem.%20Link%20do%20og%C5%82oszenia%3A%20"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-whatsapp"
+        data-conversion-type="whatsapp_click"
+      >
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </div>
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "AUTO MOTO EXPERT",
-      "description": "Profesjonalne sprawdzanie samochodów przed zakupem. Inspekcja pojazdu, diagnostyka komputerowa, jazda testowa. Zasięg do 200km od Kielc.",
+      "description": "Profesjonalne sprawdzanie samochodów przed zakupem oraz pomoc w odbiorze nowego samochodu z salonu. Inspekcja pojazdu, diagnostyka komputerowa, jazda testowa. Zasięg do 200km od Kielc.",
       "telephone": "+48503438806",
       "address": {
         "@type": "PostalAddress",
@@ -1749,7 +2351,7 @@
     ></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <script>
-      // Prosta obsługa menu mobilnego
+      // Obsługa menu mobilnego
       document
         .querySelector(".mobile-menu-btn")
         .addEventListener("click", function () {
@@ -1757,7 +2359,6 @@
           this.classList.toggle("active");
         });
 
-      // Zamykanie menu po kliknięciu w link
       document.querySelectorAll(".nav-links a").forEach((link) => {
         link.addEventListener("click", function () {
           document.querySelector(".nav-links").classList.remove("active");
@@ -1765,218 +2366,177 @@
         });
       });
 
-      // Walidacja formularza i wysyłanie wiadomości
-      function validateForm() {
-        let isValid = true;
-        const errorMessages = {
-          firstName: "",
-          lastName: "",
-          phoneNumber: "",
-        };
-
-        // Czyszczenie poprzednich komunikatów o błędach i sukcesie
-        document.getElementById("firstNameError").textContent = "";
-        document.getElementById("lastNameError").textContent = "";
-        document.getElementById("phoneNumberError").textContent = "";
-        const formSuccessEl = document.getElementById("formSuccess");
-        if (formSuccessEl) formSuccessEl.textContent = "";
-
-        // Walidacja imienia
-        const firstName = document.getElementById("firstName").value.trim();
-        if (!firstName) {
-          errorMessages.firstName = "Proszę podać imię";
-          isValid = false;
-        }
-
-        // Walidacja nazwiska
-        const lastName = document.getElementById("lastName").value.trim();
-        if (!lastName) {
-          errorMessages.lastName = "Proszę podać nazwisko";
-          isValid = false;
-        }
-
-        // Walidacja numeru telefonu
-        const phoneNumber = document.getElementById("phoneNumber").value.trim();
-        const phoneRegex = /^[0-9]{9}$/;
-        if (!phoneNumber) {
-          errorMessages.phoneNumber = "Proszę podać numer telefonu";
-          isValid = false;
-        } else if (!phoneRegex.test(phoneNumber)) {
-          errorMessages.phoneNumber =
-            "Proszę podać prawidłowy 9-cyfrowy numer telefonu";
-          isValid = false;
-        }
-
-        // Wyświetlenie komunikatów o błędach
-        document.getElementById("firstNameError").textContent =
-          errorMessages.firstName;
-        document.getElementById("lastNameError").textContent =
-          errorMessages.lastName;
-        document.getElementById("phoneNumberError").textContent =
-          errorMessages.phoneNumber;
-        return isValid;
-      }
-
-      // Funkcja pobierająca dane z formularza
-      function getFormData() {
-        const firstName = document.getElementById("firstName").value.trim();
-        const lastName = document.getElementById("lastName").value.trim();
-        const phoneNumber = document.getElementById("phoneNumber").value.trim();
-        const auctionLink = document.getElementById("auctionLink").value.trim();
-        const message = document.getElementById("message").value.trim();
-
-        return {
-          firstName,
-          lastName,
-          phoneNumber,
-          auctionLink,
-          message,
-        };
-      }
-
-      // Funkcja wysyłająca e-mail
-      function sendEmail() {
-        if (!validateForm()) {
-          return;
-        }
-
-        const data = getFormData();
-        const subject = `Zamówienie sprawdzenia samochodu - ${data.firstName} ${data.lastName}`;
-        const body = `
-Imię i nazwisko: ${data.firstName} ${data.lastName}
-Numer telefonu: ${data.phoneNumber}
-Link do ogłoszenia: ${data.auctionLink || "Nie podano"}
-
-Dodatkowe informacje:
-${data.message}
-            `;
-
+      // Pomocnicza funkcja śledzenia konwersji Google Ads
+      function trackGtagEvent(eventType) {
         if (typeof gtag === "function") {
           gtag("event", "conversion", {
             send_to: "AW-17103103347/CBSsCMDe0cwaEPPKsts_",
             value: 20.0,
             currency: "PLN",
-            event_label: "email_form_submit",
+            event_label: eventType,
           });
-
-          console.log("Gtag conversion (successful email form) sent.");
-        }
-
-        window.location.href = `mailto:marcin.rubak@vp.pl?subject=${encodeURIComponent(
-          subject
-        )}&body=${encodeURIComponent(body)}`;
-
-        // Wyświetlenie komunikatu o powodzeniu
-        const formSuccessEl = document.getElementById("formSuccess");
-        if (formSuccessEl) {
-          formSuccessEl.textContent =
-            'Przygotowano wiadomość e-mail. Kliknij "Wyślij" w swoim programie pocztowym.';
-        }
-        clearFormFields(false); // Czyść pola, ale nie komunikat sukcesu
-      }
-
-      // Funkcja wysyłająca SMS
-      function sendSms() {
-        if (!validateForm()) {
-          return;
-        }
-
-        const data = getFormData();
-        const smsBody = `
-Sprawdzenie auta:
-${data.firstName} ${data.lastName}
-Tel: ${data.phoneNumber}
-Link: ${data.auctionLink || "Do ustalenia"}
-${data.message ? `Info: ${data.message}` : ""}
-            `;
-        // UWAGA: Jeśli chcesz śledzić konwersję gtag TYLKO po udanej walidacji,
-        // odkomentuj poniższy blok i usuń/zakomentuj listener dla 'sms_form_submit' w kodzie gtag poniżej.
-
-        if (typeof gtag === "function") {
-          gtag("event", "conversion", {
-            send_to: "AW-17103103347/CBSsCMDe0cwaEPPKsts_",
-            value: 20.0,
-            currency: "PLN",
-            event_label: "sms_form_submit_attempt",
-          });
-
-          console.log("Gtag conversion (successful sms form) sent.");
-        }
-
-        window.location.href = `sms:503438806?body=${encodeURIComponent(
-          smsBody
-        )}`;
-
-        // Wyświetlenie komunikatu o powodzeniu
-        const formSuccessEl = document.getElementById("formSuccess");
-        if (formSuccessEl) {
-          formSuccessEl.textContent =
-            'Przygotowano wiadomość SMS. Kliknij "Wyślij" w aplikacji SMS.';
-        }
-        clearFormFields(false); // Czyść pola, ale nie komunikat sukcesu
-      }
-
-      // Czyszczenie pól formularza po wysłaniu
-      function clearFormFields(clearSuccessMessage = true) {
-        document.getElementById("firstName").value = "";
-        document.getElementById("lastName").value = "";
-        document.getElementById("phoneNumber").value = "";
-        document.getElementById("auctionLink").value = "";
-        document.getElementById("message").value = "";
-
-        // Czyszczenie komunikatów o błędach
-        document.getElementById("firstNameError").textContent = "";
-        document.getElementById("lastNameError").textContent = "";
-        document.getElementById("phoneNumberError").textContent = "";
-
-        if (clearSuccessMessage) {
-          const formSuccessEl = document.getElementById("formSuccess");
-          if (formSuccessEl) formSuccessEl.textContent = "";
         }
       }
 
-      // --- Google Ads Conversion Tracking ---
-      document.addEventListener("DOMContentLoaded", function () {
-        // --- Konfiguracja Etykiet Konwersji Google Ads ---
-        // WAŻNE: Zastąp poniższe placeholdery rzeczywistymi identyfikatorami etykiet konwersji
-        // z Twojego konta Google Ads. Format to zazwyczaj 'AW-ACCOUNT_ID/LABEL_ID'.
+      // Wybór pakietu z kart cennika – scroll do formularza i auto-zaznaczenie
+      function selectPackage(packageName) {
+        const selectEl = document.getElementById("selectedPackage");
+        const formCard = document.getElementById("contactFormCard");
+        const contactSection = document.getElementById("kontakt");
+        const phoneInput = document.getElementById("phoneNumber");
 
-        // Funkcja pomocnicza do wysyłania zdarzenia konwersji gtag
-        function trackGtagEvent(eventType) {
-          if (typeof gtag === "function") {
-            gtag("event", "conversion", {
-              send_to: "AW-17103103347/CBSsCMDe0cwaEPPKsts_",
-              value: 20.0, // Możesz dostosować wartość
-              currency: "PLN",
-              event_label: eventType, // np. 'phone_call_click_header'
-            });
-
-            console.log(`Gtag conversion event sent. Type: ${eventType}`);
-          } else {
-            console.warn(
-              "gtag function is not defined. Google Ads conversion not tracked."
-            );
+        if (selectEl) {
+          for (const option of selectEl.options) {
+            if (option.value === packageName) {
+              selectEl.value = packageName;
+              break;
+            }
           }
         }
 
-        const phoneLinks = document.querySelectorAll(
-          'a[data-conversion-type="phone_call"]'
-        );
-        phoneLinks.forEach((link) => {
+        if (contactSection) {
+          contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        if (formCard) {
+          formCard.classList.add("form-highlight");
+          setTimeout(() => formCard.classList.remove("form-highlight"), 1400);
+        }
+
+        if (phoneInput) {
+          setTimeout(() => phoneInput.focus({ preventScroll: true }), 450);
+        }
+      }
+
+      // Normalizacja polskiego numeru telefonu (akceptuje spacje, myślniki, +48, 0048)
+      function normalizePhone(raw) {
+        const digits = raw.replace(/\D/g, "");
+        if (digits.length === 11 && digits.startsWith("48")) {
+          return digits.slice(2);
+        }
+        if (digits.length === 13 && digits.startsWith("0048")) {
+          return digits.slice(4);
+        }
+        return digits;
+      }
+
+      function setFormStatus(message, isError = false) {
+        const formSuccessEl = document.getElementById("formSuccess");
+        if (!formSuccessEl) return;
+        formSuccessEl.textContent = message;
+        formSuccessEl.className = "form-success-message " + (isError ? "is-error" : "is-visible");
+      }
+
+      function validateForm() {
+        const phoneInput = document.getElementById("phoneNumber");
+        const phoneErrorEl = document.getElementById("phoneNumberError");
+        phoneErrorEl.textContent = "";
+
+        const normalized = normalizePhone(phoneInput.value.trim());
+        if (!normalized) {
+          phoneErrorEl.textContent = "Proszę podać numer telefonu, abym mógł oddzwonić.";
+          phoneInput.focus();
+          return false;
+        }
+        if (!/^[0-9]{9}$/.test(normalized)) {
+          phoneErrorEl.textContent = "Proszę podać prawidłowy 9-cyfrowy numer telefonu (np. 503 438 806).";
+          phoneInput.focus();
+          return false;
+        }
+        return true;
+      }
+
+      function getFormData() {
+        return {
+          phoneNumber: normalizePhone(document.getElementById("phoneNumber").value.trim()),
+          selectedPackage: document.getElementById("selectedPackage").value,
+          auctionLink: document.getElementById("auctionLink").value.trim(),
+          firstName: document.getElementById("firstName").value.trim(),
+          message: document.getElementById("message").value.trim(),
+        };
+      }
+
+      function buildWhatsAppUrl(data) {
+        const lines = [
+          "Dzień dobry, chcę zamówić sprawdzenie samochodu.",
+          `Pakiet: ${data.selectedPackage}`,
+        ];
+        if (data.firstName) lines.push(`Imię: ${data.firstName}`);
+        if (data.phoneNumber) lines.push(`Telefon: ${data.phoneNumber}`);
+        if (data.auctionLink) lines.push(`Link do ogłoszenia: ${data.auctionLink}`);
+        if (data.message) lines.push(`Dodatkowe info: ${data.message}`);
+        return `https://wa.me/48503438806?text=${encodeURIComponent(lines.join("\n"))}`;
+      }
+
+      function sendWhatsApp() {
+        const data = getFormData();
+        trackGtagEvent("whatsapp_form_click");
+        window.open(buildWhatsAppUrl(data), "_blank", "noopener,noreferrer");
+      }
+
+      // Prawdziwa wysyłka formularza przez AJAX (bez mailto:)
+      document.getElementById("contactForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        const submitBtn = document.getElementById("submitBtn");
+        const originalBtnHtml = submitBtn.innerHTML;
+        const data = getFormData();
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Wysyłanie...';
+
+        try {
+          const response = await fetch("https://formsubmit.co/ajax/marcin.rubak@vp.pl", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              _subject: `Nowe zapytanie (${data.selectedPackage}) - tel. ${data.phoneNumber}`,
+              _template: "table",
+              Pakiet: data.selectedPackage,
+              Telefon: data.phoneNumber,
+              Imie: data.firstName || "Nie podano",
+              Link_do_ogloszenia: data.auctionLink || "Nie podano",
+              Wiadomosc: data.message || "Brak",
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+
+          trackGtagEvent("form_submit_success");
+          setFormStatus(
+            "Dziękuję! Zapytanie zostało wysłane. Oddzwonię najszybciej jak to możliwe (zwykle w 15–30 min w godzinach pracy)."
+          );
+          this.reset();
+        } catch (err) {
+          setFormStatus(
+            "Nie udało się wysłać formularza automatycznie. Kliknij „Wyślij przez WhatsApp” obok lub zadzwoń bezpośrednio: +48 503 438 806.",
+            true
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHtml;
+        }
+      });
+
+      // Śledzenie kliknięć w telefon i WhatsApp
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('a[data-conversion-type="phone_call"]').forEach((link) => {
           link.addEventListener("click", function () {
             trackGtagEvent("phone_call_click");
           });
         });
 
-        // Dodawanie listenera do przycisku wysyłania SMS z formularza
-        const smsFormButton = document.querySelector(
-          'button[data-conversion-type="sms_form_submit"]'
-        );
-        if (smsFormButton) {
-          smsFormButton.addEventListener("click", function () {
-            trackGtagEvent("sms_form_submit_attempt");
+        document.querySelectorAll('a[data-conversion-type="whatsapp_click"]').forEach((link) => {
+          link.addEventListener("click", function () {
+            trackGtagEvent("whatsapp_click");
           });
-        }
+        });
       });
     </script>
   </body>
