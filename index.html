@@ -2367,16 +2367,53 @@
         });
       });
 
+      // Konfiguracja osobnych akcji konwersji Google Ads (AW-17103103347)
+      const GOOGLE_ADS_CONVERSIONS = {
+        form_submit_success: {
+          sendTo: "AW-17103103347/Tcg6CMubn8MdEPPKsts_",
+          value: 60.0,
+        },
+        phone_call_click: {
+          sendTo: "AW-17103103347/ZWWtCMqCoMMdEPPKsts_",
+          value: 50.0,
+        },
+        whatsapp_click: {
+          sendTo: "AW-17103103347/ooduCM2CoMMdEPPKsts_",
+          value: 40.0,
+        },
+        whatsapp_form_click: {
+          sendTo: "AW-17103103347/ooduCM2CoMMdEPPKsts_",
+          value: 40.0,
+        },
+      };
+
       // Pomocnicza funkcja śledzenia konwersji Google Ads
-      function trackGtagEvent(eventType) {
-        if (typeof gtag === "function") {
-          gtag("event", "conversion", {
-            send_to: "AW-17103103347/CBSsCMDe0cwaEPPKsts_",
-            value: 20.0,
-            currency: "PLN",
-            event_label: eventType,
-          });
+      function trackGtagEvent(eventType, onComplete) {
+        const conversion = GOOGLE_ADS_CONVERSIONS[eventType];
+        if (!conversion || typeof gtag !== "function") {
+          if (typeof onComplete === "function") onComplete();
+          return;
         }
+
+        let finished = false;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          if (typeof onComplete === "function") onComplete();
+        };
+
+        if (typeof onComplete === "function") {
+          setTimeout(finish, 350);
+        }
+
+        gtag("event", "conversion", {
+          send_to: conversion.sendTo,
+          value: conversion.value,
+          currency: "PLN",
+          event_label: eventType,
+          transport_type: "beacon",
+          event_callback: finish,
+        });
       }
 
       // Wybór pakietu z kart cennika – scroll do formularza i auto-zaznaczenie
@@ -2528,8 +2565,18 @@
       // Śledzenie kliknięć w telefon i WhatsApp
       document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll('a[data-conversion-type="phone_call"]').forEach((link) => {
-          link.addEventListener("click", function () {
-            trackGtagEvent("phone_call_click");
+          link.addEventListener("click", function (e) {
+            const href = this.getAttribute("href");
+            if (!href || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+              trackGtagEvent("phone_call_click");
+              return;
+            }
+            // Opóźniamy przejście na tel: do zakończenia beacona (lub max 350 ms),
+            // aby przeglądarka nie przerwała żądania konwersji w locie.
+            e.preventDefault();
+            trackGtagEvent("phone_call_click", () => {
+              window.location.href = href;
+            });
           });
         });
 
