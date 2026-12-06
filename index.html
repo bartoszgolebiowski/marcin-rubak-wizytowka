@@ -43,42 +43,109 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap"
       rel="stylesheet"
     />
-    <!-- <script src="https://web.cmp.usercentrics.eu/modules/autoblocker.js"></script>
-    <script
-      id="usercentrics-cmp"
-      src="https://web.cmp.usercentrics.eu/ui/loader.js"
-      data-settings-id="I_JPikkvjYfFU_"
-      async
-    ></script> -->
-    <!-- Google Tag Manager -->
     <script>
-      (function (w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != "dataLayer" ? "&l=" + l : "";
-        j.async = true;
-        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, "script", "dataLayer", "GTM-N4V8BGBS");
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+
+      const consentStorageKey = "kupspokojnie-consent-v1";
+      const consentLifetime = 180 * 24 * 60 * 60 * 1000;
+      const deniedConsent = {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      };
+      gtag("consent", "default", deniedConsent);
+      gtag("set", "ads_data_redaction", true);
+
+      let savedConsent = null;
+      try {
+        const stored = JSON.parse(localStorage.getItem(consentStorageKey));
+        if (
+          stored &&
+          (stored.choice === "granted" || stored.choice === "denied") &&
+          Number.isFinite(stored.timestamp) &&
+          stored.timestamp <= Date.now() &&
+          Date.now() - stored.timestamp < consentLifetime
+        ) {
+          savedConsent = stored.choice;
+        }
+      } catch (error) {
+        console.warn("Nie można odczytać ustawień zgody.", error);
+      }
+      if (savedConsent) {
+        gtag("consent", "update", {
+          ad_storage: savedConsent,
+          ad_user_data: savedConsent,
+          ad_personalization: savedConsent,
+          analytics_storage: savedConsent,
+        });
+      }
     </script>
-    <!-- End Google Tag Manager -->
     <!-- Google tag (gtag.js) -->
     <script
       async
       src="https://www.googletagmanager.com/gtag/js?id=AW-17103103347"
     ></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
       gtag("js", new Date());
       gtag("config", "AW-17103103347");
-      // Consent Mode default=denied należy włączać wyłącznie razem z aktywnym banerem CMP (który wywołuje consent update)
     </script>
     <style>
+      .consent-banner {
+        position: fixed;
+        z-index: 2000;
+        bottom: 1rem;
+        left: 1rem;
+        right: 1rem;
+        max-width: 720px;
+        max-height: 90vh;
+        overflow-y: auto;
+        margin: auto;
+        padding: 1.25rem;
+        background: #fff;
+        color: #2c3e50;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        font-family: "Roboto", sans-serif;
+      }
+      .consent-banner[hidden] {
+        display: none;
+      }
+      .consent-banner p {
+        margin: 0.5rem 0 1rem;
+      }
+      .consent-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .consent-actions button {
+        padding: 0.7rem 1rem;
+        border: 1px solid #2c3e50;
+        border-radius: 4px;
+        background: #fff;
+        color: #2c3e50;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+      }
+      .consent-actions button:hover,
+      .consent-actions button:focus-visible {
+        background: #e8edf1;
+      }
+      .consent-settings {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        text-decoration: underline;
+      }
       /* Reset CSS i podstawowe style */
       *,
       *::before,
@@ -2247,8 +2314,23 @@
         </div>
         <div class="footer-bottom">
           <p>&copy; 2026 AUTO_MOTO_EXPERT. Wszelkie prawa zastrzeżone.</p>
+          <button type="button" class="consent-settings" id="consentSettings">Ustawienia cookies</button>
         </div>
       </div>
+      <section class="consent-banner" id="consentBanner" aria-labelledby="consentTitle" hidden>
+        <h2 id="consentTitle">Ustawienia cookies</h2>
+        <p>
+          Używamy Google Ads do pomiaru skuteczności reklam. Za Twoją zgodą Google może
+          zapisywać cookies, wykorzystywać dane do pomiaru i reklam oraz je personalizować.
+          Możesz zaakceptować lub odrzucić te cele oraz zmienić decyzję w stopce strony.
+          Decyzję zapamiętujemy na 180 dni. Bez zgody Google może otrzymywać ograniczone,
+          bezplikowe sygnały pomiarowe.
+        </p>
+        <div class="consent-actions">
+          <button type="button" id="consentReject">Odrzuć</button>
+          <button type="button" id="consentAccept">Akceptuj</button>
+        </div>
+      </section>
     </footer>
 
     <!-- Mobilny przyklejony pasek CTA -->
@@ -2341,17 +2423,32 @@
       }
     }
     </script>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-N4V8BGBS"
-        height="0"
-        width="0"
-        style="display: none; visibility: hidden"
-      ></iframe
-    ></noscript>
-    <!-- End Google Tag Manager (noscript) -->
     <script>
+      const consentBanner = document.getElementById("consentBanner");
+      consentBanner.hidden = savedConsent !== null;
+
+      function updateConsent(choice) {
+        gtag("consent", "update", {
+          ad_storage: choice,
+          ad_user_data: choice,
+          ad_personalization: choice,
+          analytics_storage: choice,
+        });
+        try {
+          localStorage.setItem(consentStorageKey, JSON.stringify({ choice, timestamp: Date.now() }));
+        } catch (error) {
+          console.warn("Nie można zapisać ustawień zgody.", error);
+        }
+        consentBanner.hidden = true;
+      }
+
+      document.getElementById("consentAccept").addEventListener("click", () => updateConsent("granted"));
+      document.getElementById("consentReject").addEventListener("click", () => updateConsent("denied"));
+      document.getElementById("consentSettings").addEventListener("click", () => {
+        consentBanner.hidden = false;
+        document.getElementById("consentReject").focus();
+      });
+
       // Obsługa menu mobilnego
       document
         .querySelector(".mobile-menu-btn")
@@ -2515,9 +2612,10 @@
       // Prawdziwa wysyłka formularza przez AJAX (bez mailto:)
       document.getElementById("contactForm").addEventListener("submit", async function (e) {
         e.preventDefault();
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn.disabled) return;
         if (!validateForm()) return;
 
-        const submitBtn = document.getElementById("submitBtn");
         const originalBtnHtml = submitBtn.innerHTML;
         const data = getFormData();
 
@@ -2564,7 +2662,7 @@
 
       // Śledzenie kliknięć w telefon i WhatsApp
       document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll('a[data-conversion-type="phone_call"]').forEach((link) => {
+        document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
           link.addEventListener("click", function (e) {
             const href = this.getAttribute("href");
             if (!href || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
@@ -2580,7 +2678,7 @@
           });
         });
 
-        document.querySelectorAll('a[data-conversion-type="whatsapp_click"]').forEach((link) => {
+        document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
           link.addEventListener("click", function () {
             trackGtagEvent("whatsapp_click");
           });
